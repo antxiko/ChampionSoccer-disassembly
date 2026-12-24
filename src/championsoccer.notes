@@ -1,0 +1,1858 @@
+# Notas del listado de Champion Soccer. L nombre, C comentario, B cabecera, D datos, F ancho de fila.
+B 0x4000 =====  Cabecera del cartucho y arranque  =====
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB" e INIT en 0x4010
+L 0x4010 arranque    INIT: pila, ranuras, gancho de la interrupcion y pantalla
+C 0x4010 sin interrupciones hasta tenerlo todo puesto
+C 0x4011 la pila, debajo de la zona de trabajo de la BIOS
+C 0x4014 la BIOS atiende la interrupcion en 0x0038
+C 0x4016 que ranura ve cada pagina
+C 0x4019 la de la pagina 1, que es donde esta el cartucho
+C 0x401B baja los dos bits
+C 0x401D la pagina 2
+C 0x401F la misma ranura alli: en un cartucho de 16 KB no hay nada que ver
+C 0x4022 un JP...
+C 0x4024 ...en H.KEYI, que la BIOS llama en cada interrupcion
+C 0x4027 y a donde salta
+C 0x402D los ocho registros del VDP y la VRAM a cero
+C 0x4030 IY apunta siempre a la cuenta de la pausa
+L 0x4034 vuelve_al_titulo    Se vuelve aqui al acabar el partido y al acabar la muestra
+C 0x4034 todas las variables, tambien las de sonido
+C 0x4037 de 0xE000 a 0xE39F
+C 0x403A con ceros
+C 0x403E calla las tres voces
+C 0x4041 las variables con su valor de salida
+C 0x4044 al titulo, saltando la rutina del gancho
+B 0x4046 =====  La interrupcion: el sonido y la cuenta de cuadros  =====
+L 0x4046 interrupcion    La llama H.KEYI
+C 0x4046 el estado del VDP
+C 0x4049 bit 7: es la del cuadro?
+C 0x404A si no, fuera
+C 0x404D un cuadro de sonido
+C 0x4050 la cuenta que mira espera_cuadros
+C 0x4053 una mas
+C 0x4054 interrupciones que han pasado
+C 0x4057 el resto lo hace la BIOS al volver
+L 0x4059 espera    B vueltas largas, C veces
+C 0x4059 los dos ex solo gastan tiempo
+C 0x405E vuelta larga
+L 0x4062 tecla_stop    Cuenta lecturas seguidas de STOP apretada: a la cuarta, para o reanuda
+C 0x4064 lecturas con la tecla abajo
+C 0x4069 hacen falta cuatro
+C 0x406B a la cuarta
+C 0x4070 y a contar de cero
+C 0x4074 veinte esperas antes de mirar otra vez
+B 0x4079 =====  El titulo  =====
+L 0x4079 titulo    Monta la pantalla de titulo
+C 0x4079 la tabla de nombres entera
+C 0x407C 24 filas
+C 0x407F 0xD1 es el hueco
+C 0x4084 los graficos del partido, en los tres tercios
+C 0x4087 encima, en el tercio de arriba, letras y rotulo del titulo
+C 0x408A tercio de arriba
+C 0x408D 116 caracteres
+C 0x4093 y sus colores
+C 0x4096 los colores del tercio de arriba
+C 0x409F los 17 sprites de 16 x 16
+C 0x40A2 la tabla de dibujos de los sprites
+C 0x40A5 544 bytes
+C 0x40AB la copia de la pantalla en RAM, desde la fila 2
+C 0x40AE 22 filas
+C 0x40B1 al hueco
+C 0x40B6 fila 3, columna 8
+C 0x40B9 el rotulo CHAMPION SOCCER, 17 x 5
+C 0x40BC 17 de ancho y 5 de alto
+C 0x40C2 "ORIGINAL GAME:(C) SEGA 1984"
+C 0x40C5 fila 20, columna 2
+C 0x40C8 25 letras
+C 0x40CD fila 9, columna 4
+C 0x40D0 la linea de la tecla 1, con el aviso de siempre
+C 0x40D3 tres filas de 24
+C 0x40D9 "REPROGRAMMED GAME:(C) SEGA 1985"
+C 0x40DC fila 23, columna 2
+C 0x40DF 29 letras
+C 0x40E4 fila 14, columna 4
+C 0x40E7 la linea de la tecla 2
+L 0x40F0 vuelta_del_titulo    Una vuelta por cuadro, en el titulo y en la muestra
+C 0x40F0 las marcas del partido
+C 0x40F3 todavia no juega nadie
+C 0x40F5 ni son dos
+C 0x40F7 el titulo tambien va a veinte cuadros por segundo
+C 0x40FA 1, espacio o un boton del mando 1?
+C 0x40FD B menos uno: queda en cero o mas si se ha pulsado algo
+C 0x40FE si: a elegir nivel
+C 0x4101 2 o un boton del mando 2?
+C 0x4105 nada: sigue la espera
+C 0x4108 las marcas del partido
+C 0x410B dos jugadores
+C 0x410D y juega alguien
+B 0x410F =====  El partido  =====
+L 0x410F partido    Un partido, de uno o de dos
+L 0x4112 vuelta_del_partido    Bucle principal: un cuadro del juego cada tres del MSX
+C 0x4112 la pila a su sitio: de los saques se sale a saltos
+C 0x4115 espera al cuadro y sube pantalla y sprites
+C 0x4118 las reglas
+L 0x411D sale_el_campo    Pone el campo, el marcador y los jugadores
+C 0x4120 registro 1: pantalla apagada
+C 0x4129 HOME, VS, VSTR y TIME, y su fila de cifras
+C 0x412C las dos primeras filas
+C 0x4135 los dos sprites del balon, fuera de la vista
+C 0x4137 el sprite del balon
+C 0x413A el sprite de las manchas
+C 0x413D de fondo, los jugadores en su sitio
+C 0x4140 pantalla encendida
+C 0x4146 las marcas del partido
+C 0x4149 es la muestra?
+C 0x414B juega alguien: con ceremonia
+C 0x414D en la muestra, solo el silbato
+C 0x4154 la musica de salida
+C 0x4159 un segundo
+C 0x415E "FIRST HALF"
+C 0x4164 otros dos
+C 0x4166 el campo tarda en salir tres segundos y medio
+C 0x4169 borra el rotulo al repintar
+C 0x416C 30 cuadros, 1,5 segundos
+L 0x4172 un_cuadro    Lo que pasa en un cuadro del juego
+C 0x4172 seis de los doce jugadores: cada uno se mueve un cuadro si y otro no
+C 0x4179 seis veces
+C 0x417B campo y jugadores, en la copia de la pantalla
+C 0x417E el balon
+C 0x4181 quien es el mas cercano en cada equipo
+C 0x4184 quien toca el balon y que hace con el
+C 0x4187 el tiempo
+B 0x418B =====  Elegir nivel  =====
+L 0x418B elige_nivel    Tres niveles, solo para un jugador
+C 0x418B las marcas del partido
+C 0x418E no son dos
+C 0x4190 juega alguien
+C 0x4195 borra el marcador
+C 0x41A0 y el resto de la pantalla
+C 0x41AB "SKILL LEVEL"
+C 0x41AE fila 5, columna 10
+C 0x41B1 once letras
+C 0x41B6 "AMATEUR"
+C 0x41B9 fila 10
+C 0x41BC siete
+C 0x41C1 "SEMI-PROFESSIONAL"
+C 0x41C4 fila 12
+C 0x41C7 diecisiete
+C 0x41CC "PROFESSIONAL"
+C 0x41CF fila 14
+C 0x41D2 doce
+C 0x41D7 la flecha es el segundo sprite
+C 0x41D9 su columna
+C 0x41DC a la altura de AMATEUR
+C 0x41DE la flecha del 2
+C 0x41E1 3 es AMATEUR, 2 SEMI-PROFESSIONAL y 1 PROFESSIONAL
+C 0x41E3 el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x41E6 un segundo, para soltar la tecla
+C 0x41EA lee los mandos cada cinco cuadros
+C 0x41F3 con un boton, empieza
+C 0x41F6 arriba, mas facil
+C 0x41F8 1 es arriba
+C 0x41FC abajo, mas dificil
+C 0x41FE 5 es abajo
+C 0x4200 ni arriba ni abajo
+C 0x4202 el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x4205 el nivel, mas o menos uno
+C 0x4206 de 0 a 2
+C 0x4207 fuera de ahi no hace nada
+C 0x4209 no cambia
+C 0x420B vuelve a ser de 1 a 3
+C 0x420C el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x420F altura de la flecha en PROFESSIONAL
+C 0x4211 era 1?
+C 0x4214 en SEMI-PROFESSIONAL
+C 0x4216 era 2?
+C 0x4219 en AMATEUR
+C 0x421C la flecha del 2
+C 0x421F lee otra vez
+C 0x4221 esconde la flecha
+C 0x4223 la flecha del 2
+B 0x4229 =====  Nadie toca nada: la muestra  =====
+L 0x4229 sin_tocar_nada    Cuenta los cuadros del titulo y juega solo un rato
+C 0x4229 empieza en 500
+C 0x422C un cuadro menos
+C 0x422F a cero, al titulo otra vez
+C 0x4232 los cuadros del titulo
+C 0x4236 300: han pasado doscientos, diez segundos de titulo
+C 0x4239 cuanto falta para la muestra
+C 0x423B ya se esta jugando la muestra
+C 0x423F aun es el titulo
+C 0x4242 justo 300: saca el campo
+C 0x4245 la muestra va siempre en PROFESSIONAL
+C 0x4247 el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x424A la muestra dura otros 300, quince segundos
+C 0x424D los cuadros del titulo
+C 0x4250 un cuadro de partido, sin que juegue nadie
+C 0x4256 y a mirar las teclas
+B 0x4259 =====  Teclado y mandos  =====
+C 0x4259 arriba y abajo del mando 2 llegan en los bits 6 y 7
+L 0x425E lee_jugador_2    Direccion en A (0 a 8) y botones en B
+C 0x425E acarreo: jugador 2
+L 0x4261 lee_jugador_1    Lo mismo para el jugador 1. El bit 1 de B es el boton 2 (espacio) y el bit 0 el boton 1 (GRAPH)
+C 0x4261 sin acarreo: jugador 1
+C 0x4264 los dos mandos
+C 0x426D los seis bits del mando 1
+C 0x4270 nada del mando 2
+C 0x4272 algo apretado en el mando?
+C 0x4274 no: el teclado
+C 0x4276 los dos bits altos, a B
+C 0x4277 arriba
+C 0x427A abajo
+C 0x427C fuera los dos bits que ya estan en B
+C 0x4281 cual de los dos es?
+C 0x4283 el 1 se queda como estaba
+C 0x4285 el 2 lleva en B sus seis bits
+C 0x4287 los botones, a B
+C 0x4289 dos sitios de sobra
+C 0x428A los bits 4 y 5 son los botones
+C 0x428C bit 5, el boton 2
+C 0x428F bit 4, el boton 1
+C 0x4291 jugador 1?
+C 0x4292 el 1
+C 0x4295 el 2
+C 0x4298 las cuatro direcciones
+C 0x4299 fuera los botones
+L 0x429C direccion    De los cuatro bits de las flechas a una direccion de 1 a 8, en el sentido del reloj desde arriba
+C 0x429E la tabla de 0x56DA
+C 0x42A1 una entrada por combinacion
+C 0x42A4 fila 8 del teclado
+C 0x42A9 espacio
+C 0x42AE es el boton 2, aunque se este usando la palanca
+C 0x42B0 fila 6
+C 0x42B5 GRAPH
+C 0x42BA es el boton 1
+C 0x42BF fila 7
+C 0x42C4 TAB, boton 2 del jugador 2
+C 0x42CB fila 6
+C 0x42D0 CTRL, su boton 1
+C 0x42D2 no
+C 0x42D5 si: boton 1
+C 0x42DA D recoge los botones y flechas del 1 y B los del 2
+C 0x42DD fila 3
+C 0x42E2 E: arriba
+C 0x42E7 arriba
+C 0x42E9 F: derecha
+C 0x42EE derecha
+C 0x42F0 fila 5
+C 0x42F5 S: izquierda
+C 0x42FA izquierda
+C 0x42FC X: abajo
+C 0x4301 abajo
+C 0x4303 fila 6
+C 0x4308 CTRL: boton 1 del jugador 2
+C 0x430D boton 1 del 2
+C 0x430F GRAPH: boton 1 del jugador 1
+C 0x4314 boton 1 del 1
+C 0x4316 fila 7
+C 0x431B TAB: boton 2 del jugador 2
+C 0x4320 boton 2 del 2
+C 0x4322 fila 8
+C 0x4327 espacio: boton 2 del jugador 1
+C 0x432C boton 2 del 1
+C 0x432E flecha izquierda
+C 0x4333 izquierda
+C 0x4335 flecha arriba
+C 0x433A arriba
+C 0x433C flecha abajo
+C 0x4341 abajo
+C 0x4343 flecha derecha
+C 0x4348 derecha
+C 0x434B a partir de aqui, igual que con el mando
+L 0x434E pide_un_jugador    B sale mayor que cero si se pide jugar solo
+C 0x4350 fila 8
+C 0x4355 espacio
+C 0x4359 pedido
+C 0x435A fila 0
+C 0x435F la tecla 1
+C 0x4363 pedido
+C 0x4364 los mandos
+C 0x4367 boton 1 del mando 1
+C 0x436B pedido
+C 0x436C y el boton 2
+C 0x4370 pedido
+L 0x4372 pide_dos_jugadores    Lo mismo para dos
+C 0x4374 fila 0
+C 0x4379 la tecla 2
+C 0x437D pedido
+C 0x437E los mandos
+C 0x4381 boton 1 del mando 2
+C 0x4385 pedido
+C 0x4386 y el boton 2
+C 0x438A pedido
+B 0x438C =====  Pintar el campo y los jugadores  =====
+C 0x438C sube
+C 0x438D y ahi se queda
+L 0x438F pinta    Mueve la vista una fila hacia donde toca y pinta campo y jugadores en la copia de RAM
+C 0x438F a donde quiere ir la vista
+C 0x4393 donde esta
+C 0x4397 iguales?
+C 0x4399 ya ha llegado
+C 0x439B una fila mas arriba
+C 0x439D o una mas abajo
+C 0x439E la fila de arriba de la vista
+C 0x43A1 22 filas de 32
+C 0x43A7 0x22 es la hierba lisa
+C 0x43AC la banda izquierda
+C 0x43AE columna 2
+C 0x43B1 las dos bandas
+C 0x43B3 las 22 filas
+C 0x43B6 una fila mas abajo
+C 0x43BC columna 29
+C 0x43BF la banda derecha
+C 0x43C1 falta la derecha
+C 0x43C4 la fila del campo que sale arriba del todo
+C 0x43C9 el dibujo de arriba son 11 filas
+C 0x43CC no se ve
+C 0x43CE nada que pintar de arriba
+C 0x43D0 la porteria y el area de arriba
+C 0x43D3 salta las filas que han quedado por encima
+C 0x43D6 su columna 2
+C 0x43DC ahora el centro: filas 31 a 34
+C 0x43DE 35
+C 0x43E1 pasado de largo
+C 0x43E3 ya ha pasado
+C 0x43E5 asoma por arriba?
+C 0x43E7 solo quedan de una a tres filas
+C 0x43EB o por abajo?
+C 0x43EF todavia no llega
+C 0x43F1 cuantas de las cuatro filas se ven
+C 0x43F5 como mucho las cuatro
+C 0x43F8 en que fila de la vista empieza
+C 0x43FE la raya del medio y el circulo
+C 0x4403 28 columnas
+C 0x440B el dibujo de abajo empieza en la fila 54
+C 0x440F tampoco se ve el fondo de abajo
+C 0x4412 en que fila de la vista
+C 0x4414 su primera fila en la vista
+C 0x441C el area y la porteria de abajo
+C 0x4423 la fila del primero de cada equipo
+C 0x4427 la primera ficha del equipo 1
+C 0x442A cual esta mas arriba?
+C 0x442B el 1 mas abajo o igual
+C 0x442D el 1: los doce de corrido
+C 0x442F la primera ficha del equipo 1
+C 0x4434 el 2: primero su equipo
+C 0x4437 seis fichas
+C 0x443C y encima el 1
+C 0x443F otras seis
+L 0x4441 pinta_jugadores    B fichas desde HL, cada una de 2 x 3 caracteres
+C 0x4442 la fila
+C 0x4444 respecto a la vista
+C 0x4445 por encima de la vista
+C 0x4447 por debajo de la vista?
+C 0x444E donde cae en la copia
+C 0x4452 la columna
+C 0x4453 el numero de dibujo
+C 0x4455 seis caracteres por dibujo, desde 0x64C0
+C 0x4458 la cuenta, de uno en adelante
+C 0x445A 2 x 3
+C 0x445E uno mas porque la cuenta empieza en uno
+C 0x4462 y salta las filas que tapa el borde de arriba
+C 0x4463 nada que saltar
+C 0x4465 un caracter menos
+C 0x446A dos columnas
+C 0x4472 no se ve
+C 0x4475 el siguiente
+C 0x4477 otra ficha
+C 0x447A lo que asoma del centro por arriba
+C 0x447F cuantas filas ya no se ven
+C 0x4482 las salta
+C 0x4485 su columna 2
+C 0x448B le faltan una o dos filas por arriba?
+C 0x448D del todo fuera
+C 0x448F pinta solo el resto
+B 0x4494 =====  Goles y marcador  =====
+L 0x4494 gol_del_1    Un gol para el jugador 1 (HOME)
+C 0x4494 fila 1, columna 8
+C 0x4497 los goles del 1
+L 0x449C gol_del_2    Un gol para el jugador 2 o el programa (VSTR)
+C 0x449C fila 1, columna 18
+C 0x449F los goles del 2
+C 0x44A2 el marcador
+C 0x44A3 los goles van en decimal
+C 0x44A6 guardado
+C 0x44A7 y a la pantalla
+C 0x44AA el silbato
+C 0x44AF dos segundos
+C 0x44B4 y el sonido del gol
+B 0x44BA =====  El reloj  =====
+L 0x44BA reloj    Cinco minutos por parte, contados en cuadros del juego
+C 0x44BA los cuadros del segundo
+C 0x44BD veinte cuadros hacen un segundo
+C 0x44BE todavia no
+C 0x44BF el segundo siguiente
+C 0x44C1 los segundos
+C 0x44C4 los segundos, en decimal
+C 0x44C5 un segundo menos
+C 0x44C8 quedaban segundos
+C 0x44CB los minutos
+C 0x44CC un minuto menos
+C 0x44CD tampoco quedan: fin de la parte
+C 0x44D1 fila 1, columna 24
+C 0x44D7 y los segundos
+C 0x44D8 59 segundos
+C 0x44DB fila 1, columna 27
+L 0x44E2 fin_de_la_parte    Descanso, prorroga o final
+C 0x44E2 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x44E5 la parte siguiente
+C 0x44E8 1: acaba la primera
+C 0x44EA la segunda?
+C 0x44EB 3: la prorroga no tiene reloj
+C 0x44ED el silbato
+C 0x44F2 tres segundos
+C 0x44F7 empate?
+C 0x44FA no: se acabo
+C 0x44FC cada uno a su sitio
+C 0x44FF sin balon a la vista
+C 0x4502 20 cuadros, 1,0 segundos
+C 0x4507 fila 11, columna 11
+C 0x450A "SUDDEN DEATH", "OVERTIME"
+C 0x450D doce de ancho y dos de alto
+C 0x4513 tres segundos con el rotulo
+C 0x4518 y se borra
+C 0x451B el silbato
+C 0x4520 30 cuadros, 1,5 segundos
+C 0x4526 la parte vuelve a ser la 2
+C 0x4527 en la prorroga sigue el empate siempre: solo un gol la acaba
+C 0x452A empatados: sigue la prorroga
+L 0x452B game_over    Se acabo el partido
+C 0x452B la musica del final
+C 0x4530 "GAME OVER"
+C 0x4536 60 cuadros, 3,0 segundos
+C 0x453B 200 cuadros, diez segundos
+C 0x453D el tiempo para sacar
+C 0x4546 con un boton de cualquiera, al titulo
+C 0x4547 el jugador 1 tiene prisa
+C 0x454E o el jugador 2
+C 0x4551 el tiempo para sacar
+C 0x4554 o al pasar el tiempo
+C 0x4555 se acabo la espera
+L 0x455A segunda_parte    Cambio de campo
+C 0x455A el silbato
+C 0x455F 40 cuadros, 2,0 segundos
+C 0x4564 "CHANGE END"
+C 0x456A 40 cuadros, 2,0 segundos
+C 0x456F cinco minutos otra vez
+C 0x4571 los minutos del marcador
+C 0x4577 a su sitio
+C 0x457A pero cambiados de campo
+C 0x4583 5:00
+C 0x4586 los segundos
+C 0x4589 20 cuadros, 1,0 segundos
+C 0x458E "SECOND HALF"
+B 0x4597 =====  El balon  =====
+C 0x4597 se queda rodando
+C 0x459B sale de un pase alto rodando
+L 0x45A0 balon_bajo    Un pase alto, al salir y al caer: ocho puntos por encima del suelo
+L 0x45A5 balon_medio    Dieciseis puntos
+L 0x45AA balon_alto    Veinticuatro puntos, el balon mas grande
+C 0x45AD la sombra se queda en el suelo
+C 0x45B2 cuanto sube
+C 0x45B4 por encima de la fila de arriba
+C 0x45B8 si se sale por arriba, no se ve
+C 0x45BB los dos sprites del balon
+C 0x45BF el sprite del balon
+C 0x45C3 los dibujos: balon, manchas y sombra
+C 0x45C6 de sprite en sprite hay cuatro bytes
+C 0x45C9 un dibujo de cada
+C 0x45CF los tres
+C 0x45D4 entre paso y paso no cambia de casilla
+C 0x45D7 cero puesto: no toca avanzar
+L 0x45DA quien_lo_toca    Mira los caracteres de alrededor: 0x29-0x70 equipo 1, 0x71-0x7C su portero, 0x7D-0xC4 equipo 2, 0xC5-0xD0 el otro portero
+C 0x45DA dos filas
+C 0x45DC de dos caracteres
+C 0x45DF por debajo, letras
+C 0x45E1 letras y marcador
+C 0x45E3 un jugador del equipo 1
+C 0x45E8 el portero de abajo: lo para
+C 0x45ED uno del equipo 2
+C 0x45F2 el portero de arriba: lo para
+C 0x45F7 el caracter de la izquierda
+C 0x45F8 y el otro de la fila
+C 0x45FC la fila de encima
+C 0x45FF 31 atras
+C 0x4603 dos filas
+L 0x4606 mueve_balon    Un cuadro del balon. 0xE36F dice como va: 0 a 2 rodando, 3 a 0x0B pase alto, 0x0C a 0x10 raso, 0x11 a 0x1A tiro
+C 0x4606 cuadros para el paso del balon
+C 0x4609 cada cinco cuadros da un paso
+C 0x460A como va el balon
+C 0x460D todavia no
+C 0x460F otros cinco para el siguiente
+C 0x4611 si: la casilla en que esta
+C 0x4616 no toca avanzar
+C 0x4619 rodando va de una en una
+C 0x461B una casilla
+C 0x461F y golpeado, de dos en dos
+C 0x4621 fin de rodar un paso
+C 0x4623 se para de golpe y queda rodando
+C 0x4626 fin del raso
+C 0x462B fin del tiro
+C 0x4630 fin del pase alto
+C 0x4635 el estado que sigue
+C 0x4637 acaba de salir por alto?
+C 0x4639 no
+C 0x463B su sonido
+C 0x4642 o raso?
+C 0x4646 o a tiro?
+C 0x4648 tampoco
+C 0x464A el sonido del golpe
+C 0x4650 como va el balon
+L 0x4654 avanza_balon    B casillas en la direccion que lleva; nada lo frena
+C 0x4654 hacia donde va el balon
+C 0x465A tantas casillas
+C 0x465C fila y columna del balon
+C 0x465F de casillas a puntos
+C 0x4664 al salir
+C 0x4669 al caer
+C 0x466E y en el bote
+C 0x4673 subiendo
+C 0x4678 bajando
+C 0x467D en lo mas alto, dos pasos
+C 0x4682 y el paso siguiente
+C 0x4687 las marcas del partido
+C 0x468A recien colocado: dibujo fijo
+C 0x468C el dibujo del balon
+C 0x468F no lo gires
+C 0x4692 al parar tampoco
+C 0x4694 solo al cambiar de casilla
+C 0x4697 recien contado?
+C 0x4699 alterna los dos dibujos: parece que gira
+C 0x469D el otro dibujo
+C 0x46A2 el balon
+C 0x46A3 las manchas van cuatro mas alla
+C 0x46A9 las manchas
+C 0x46AC sin sombra
+C 0x46AE fuera de la pantalla
+C 0x46AF los dos sprites, en el mismo sitio
+C 0x46B3 el sprite de las manchas
+C 0x46B7 las marcas del partido
+C 0x46BA si solo se estaba colocando, no mira choques
+C 0x46BC no: el balon, recien colocado
+C 0x46BE solo se pintaba
+C 0x46BF alguien lo toca?
+C 0x46C2 nadie
+C 0x46C4 no hay choque
+C 0x46C6 de que equipo? si es un portero, no vuelve
+C 0x46C9 se queda corto
+C 0x46CB como va el balon
+C 0x46CE rebota al reves
+C 0x46D1 la contraria
+C 0x46D7 direcciones de 1 a 8
+C 0x46DA en linea recta solo cuenta si esta justo delante
+C 0x46DC las pares son las diagonales
+C 0x46DE los dos caracteres de delante
+C 0x46E1 y los dos de detras
+C 0x46E3 pisa los de detras?
+C 0x46E4 entonces no rebota
+C 0x46E8 lo mismo con el equipo 2
+C 0x46EB esta delante?
+C 0x46EF el equipo 1 esta delante?
+C 0x46F1 si
+C 0x46F3 y el equipo 2?
+C 0x46F5 no: pasa de largo
+C 0x46F7 el azar
+C 0x46FA 48 de cada 256 veces...
+C 0x46FC rebota sin mas
+C 0x46FE ...sale hacia cualquier lado
+C 0x4700 de 1 a 8
+C 0x4703 hacia donde va el balon
+L 0x4706 suaviza_balon    Entre casilla y casilla, los sprites van de tres en tres puntos
+C 0x4706 como va el balon
+C 0x470B rodando no hace falta
+C 0x470D cuantos cuadros faltan para el paso
+C 0x4711 quince menos tres por cuadro que falta
+C 0x4713 tres puntos por cuadro que ya ha pasado
+C 0x4717 una vez por cuadro
+C 0x471B el balon
+C 0x471F escondido?
+C 0x4723 un punto cada vez
+C 0x4729 tantos puntos
+C 0x472B el sprite del balon
+C 0x472E el sprite de las manchas
+C 0x4732 y la sombra
+C 0x4736 no hay sombra?
+C 0x473A hacia donde va el balon
+C 0x4742 el sprite de la sombra
+L 0x4745 donde_esta    Vista, porterias y lineas
+C 0x4745 fila y columna del balon
+C 0x4748 la fila
+C 0x4749 arriba?
+C 0x474D vista arriba del todo
+C 0x4751 entre medias, sigue al balon
+C 0x4754 40
+C 0x4756 el centro
+C 0x475A 48
+C 0x475F abajo del todo
+C 0x4762 a donde quiere ir la vista
+C 0x4766 por la derecha de la porteria
+C 0x4768 demasiado a la derecha
+C 0x476A o por la izquierda: valen las columnas 12 a 18
+C 0x476C o a la izquierda
+C 0x476E el dibujo del balon
+C 0x4771 por alto no vale
+C 0x4774 los dos dibujos del balon en el suelo
+C 0x4779 fila 61
+C 0x477D si iba de lado, lo mete hacia abajo
+C 0x4780 hacia la derecha
+C 0x4784 hacia la izquierda
+C 0x4788 abajo
+C 0x478A hacia donde va el balon
+C 0x478D empuja el balon dentro
+C 0x4790 gol
+C 0x4793 fila 62
+C 0x4798 o 63
+C 0x479D fila 1
+C 0x47A1 o 2
+C 0x47A5 o 3
+C 0x47A6 no ha llegado
+C 0x47A8 hacia donde va el balon
+C 0x47B3 lo mismo, hacia arriba
+C 0x47B5 hacia donde va el balon
+C 0x47BF por la linea de fondo de arriba
+C 0x47C1 fuera por arriba
+C 0x47C4 por la de abajo
+C 0x47C6 fuera por abajo
+C 0x47CA por la banda derecha
+C 0x47CC fuera por la derecha
+C 0x47CF por la izquierda
+C 0x47D1 fuera por la izquierda
+B 0x47D5 =====  Los porteros lo paran  =====
+L 0x47D5 para_el_de_abajo    El balon ha llegado al portero de abajo
+C 0x47D5 el portero de abajo
+C 0x47D8 el balon, donde el
+C 0x47DB el sprite del balon, escondido
+C 0x47DD sin acarreo: el de abajo
+L 0x47E0 para_el_de_arriba    El balon ha llegado al portero de arriba
+C 0x47E0 el portero de arriba
+C 0x47E3 fila y columna del balon
+C 0x47E6 su sitio en medias casillas
+C 0x47E9 la fila, a casillas
+C 0x47EB la columna: el acarreo dice que mitad pisa
+C 0x47F1 a sus pies
+C 0x47F2 cuatro puntos mas abajo
+C 0x47F6 y a la izquierda o a la derecha, segun la mitad
+C 0x47F9 un punto a la izquierda
+C 0x47FE con acarreo: el de arriba
+C 0x47FF el sprite del balon
+C 0x4802 los sprites del balon alli
+C 0x4805 tira la vuelta de quien llamo
+C 0x4807 el dibujo del portero con el balon en las manos
+C 0x480A su sonido
+C 0x4811 el jugador 6 es el portero de abajo
+C 0x4813 el de abajo
+C 0x4815 el 12, el de arriba
+C 0x481A 40 a 47: la vista de 22 a 29
+C 0x481C 18 a 25: la vista de 14 a 21
+B 0x4821 =====  Que hacer despues de un gol  =====
+C 0x4821 gol abajo en la segunda parte: del 1
+C 0x4824 tres segundos
+C 0x4827 en la prorroga, el primer gol acaba el partido
+C 0x482A todos a su sitio
+C 0x482D cambiados de campo
+L 0x4838 gol_abajo    Gol en la porteria de abajo
+C 0x4838 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x483B quien ataca ahi depende de la parte
+C 0x483E en la primera, del 2
+C 0x4844 game over
+C 0x484D dos segundos
+C 0x4852 y el silbato
+C 0x4857 30 cuadros, 1,5 segundos
+C 0x485D gol arriba en la segunda parte: del 2
+C 0x4863 game over
+C 0x4869 cambiados
+C 0x486C saca el otro equipo: cambia de sitio a los dos primeros
+C 0x486F la primera ficha del equipo 2
+C 0x4872 dos fichas
+C 0x487A la primera ficha del equipo 1
+L 0x488A gol_arriba    Gol en la porteria de arriba
+C 0x488A la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4890 en la primera, del 1
+C 0x4896 game over
+C 0x489C saca el 2: sus dos primeros, al centro
+C 0x489F la primera ficha del equipo 1
+C 0x48A2 dos fichas
+C 0x48A7 y los dos del 1, atras
+C 0x48AA la primera ficha del equipo 2
+C 0x48AD otras dos
+C 0x48B8 lo ha tocado el equipo 1
+C 0x48BB no: el ultimo en tocarlo: 1, el equipo 2
+C 0x48C2 lo ha tocado el equipo 2
+C 0x48C5 si: el ultimo en tocarlo: 1, el equipo 2
+B 0x48CB =====  Quien es el mas cercano al balon  =====
+L 0x48CB el_mas_cercano    Cambia de sitio las fichas: la primera de cada equipo es siempre la del mas cercano
+C 0x48CB la primera ficha del equipo 1
+C 0x48CE los dos equipos
+C 0x48D0 como va el balon
+C 0x48D3 0, 1 o 2?
+C 0x48D5 si el balon va suelto, los dos
+C 0x48D9 y si va golpeado, tambien
+C 0x48DB las marcas del partido
+C 0x48DE si lo lleva el 1 no se le cambia el jugador
+C 0x48E0 solo se mira el otro equipo
+C 0x48E2 lo lleva el 2: se mira solo el 1
+C 0x48E4 el equipo que se mira
+C 0x48E7 el equipo que se mira
+C 0x48EA la distancia menor hasta ahora
+C 0x48EC cinco: el portero no cuenta
+C 0x48EF fila y columna del balon
+C 0x48F3 distancia en filas
+C 0x48F7 cpl y no neg: hacia arriba cuenta una de menos
+C 0x48FA distancia en columnas
+C 0x4900 vale la mayor de las dos
+C 0x4901 la de las filas es mayor
+C 0x4905 mas cerca que el mejor?
+C 0x4906 no
+C 0x4908 la nueva marca
+C 0x490B al principio de la ficha
+C 0x490C intercambia las dos fichas, por un hueco
+C 0x4911 la mejor, al hueco
+C 0x4917 el equipo que se mira
+C 0x491B la primera, al sitio de la mejor
+C 0x4921 y el hueco, a la primera
+C 0x4929 los cinco
+C 0x492C la primera ficha del equipo 2
+C 0x492F y ahora el equipo 2
+C 0x4931 doce fichas
+C 0x4933 las marcas del partido
+C 0x4936 las posiciones en medias casillas
+C 0x4939 rehace cada una
+C 0x493F los dos bits bajos del dibujo son la media casilla
+C 0x4940 el de la columna
+C 0x4941 fila por dos, mas la mitad
+C 0x4943 el de la fila
+C 0x4944 columna por dos, mas la mitad
+C 0x494F como va el balon
+C 0x4952 por alto no hay flecha
+C 0x4958 por el aire: escondida
+C 0x495A la flecha del jugador 1
+C 0x4960 a su derecha
+C 0x4962 doce puntos a la derecha
+C 0x4963 se sale de la pantalla?
+C 0x4965 flecha hacia la izquierda
+C 0x4967 no
+C 0x4969 si: al otro lado, y mirando a la derecha
+C 0x496B doce a la izquierda
+C 0x496E la flecha del 1
+C 0x4972 su dibujo
+C 0x4975 las marcas del partido
+C 0x4978 la del jugador 2, solo si juega alguien
+C 0x497C la primera ficha del equipo 2
+C 0x4982 a su izquierda
+C 0x4985 flecha hacia la derecha
+C 0x4987 cabe
+C 0x4989 si no cabe, al otro lado
+C 0x498B doce a la derecha
+C 0x498E la flecha del 2
+C 0x4992 su dibujo
+C 0x4996 esconde la del 1
+C 0x4998 la flecha del 1
+C 0x499B y la del 2
+B 0x499F =====  Tocar el balon  =====
+L 0x499F toca_el_balon    Si el jugador esta en el lado bueno del balon, lo empuja o le pega
+C 0x499F que caracteres de los cuatro del balon pisa cada equipo
+C 0x49A3 las marcas del partido
+C 0x49A6 en la muestra...
+C 0x49A8 ...el equipo 1 le pega siempre hacia arriba
+C 0x49AE los mandos del 1
+C 0x49B1 en que lado hay que estar para esa direccion
+C 0x49B5 esta: le da
+C 0x49B6 el equipo 1 le da
+C 0x49BA las marcas del partido
+C 0x49BD hay jugador 2?
+C 0x49BF no: decide el programa
+C 0x49C2 sus mandos
+C 0x49C5 lo mismo con el equipo 2
+C 0x49CA el equipo 2 le da
+B 0x49CE =====  El programa, con el balon en los pies: ataca hacia arriba  =====
+L 0x49CE ataca_arriba    En la segunda parte. Sale con direccion y botones, como si leyera un mando
+C 0x49CF muy cerca de la porteria?
+C 0x49D1 a rematar
+C 0x49D4 por la izquierda del centro
+C 0x49D8 columna menos fila igual a 10: la diagonal que acaba dentro
+C 0x49DC en diagonal, arriba e izquierda
+C 0x49DE tira
+C 0x49E1 el jugador 1 esta cerca?
+C 0x49E7 a ocho filas o mas, por delante o por detras
+C 0x49E9 lleva el balon hacia arriba
+C 0x49EB sigue corriendo
+C 0x49EE y de lado?
+C 0x49F6 cuatro columnas
+C 0x49FA sigue corriendo
+C 0x49FD lo tiene encima
+C 0x49FE lejos de la porteria, se lo quita de en medio
+C 0x4A02 pelotazo hacia arriba
+C 0x4A05 y cerca lo esquiva
+C 0x4A06 hacia el lado que tenga mas campo
+C 0x4A08 arriba y a la derecha
+C 0x4A0C arriba y a la izquierda
+C 0x4A10 columna mas fila igual a 20: la otra diagonal
+C 0x4A13 no esta en la diagonal
+C 0x4A15 arriba y a la derecha
+C 0x4A1A a menos de nueve filas de la porteria
+C 0x4A1B pegado a la izquierda
+C 0x4A1D el centro
+C 0x4A1F a centrar
+C 0x4A22 mira al portero de abajo, y el que tiene delante es el de arriba (0xE354)
+C 0x4A2A tapa el portero?
+C 0x4A2C no: de frente
+C 0x4A2E tiro recto
+C 0x4A30 si: a un lado
+C 0x4A33 arriba y a la derecha
+C 0x4A37 arriba y a la izquierda
+C 0x4A3A pegado a la derecha
+C 0x4A3D tira
+C 0x4A3F el centro
+B 0x4A43 =====  El programa, con el balon en los pies: ataca hacia abajo  =====
+L 0x4A43 ataca    En la primera parte y en la prorroga
+C 0x4A43 fila y columna del balon
+C 0x4A46 en la segunda, hacia arriba
+C 0x4A4D cerca de la porteria: fila 55
+C 0x4A52 por la izquierda del centro
+C 0x4A57 fila menos columna igual a 44: la diagonal que acaba dentro
+C 0x4A5A en diagonal, abajo y derecha
+C 0x4A5C tira
+C 0x4A5E a siete filas o mas del jugador 1, o ya lo ha pasado
+C 0x4A64 lleva el balon hacia abajo
+C 0x4A66 sigue corriendo
+C 0x4A68 y de lado?
+C 0x4A70 cuatro columnas
+C 0x4A74 sigue corriendo
+C 0x4A76 lo tiene encima
+C 0x4A77 lejos de la porteria, le pega
+C 0x4A7B pelotazo hacia abajo
+C 0x4A7D y cerca lo esquiva
+C 0x4A7E hacia el lado que tenga mas campo
+C 0x4A80 abajo y a la derecha
+C 0x4A84 abajo y a la izquierda
+C 0x4A86 sin botones
+C 0x4A8C pegado a la izquierda
+C 0x4A8E centra: arriba y derecha
+C 0x4A90 a centrar
+C 0x4A92 el portero de abajo
+C 0x4A9A tapa?
+C 0x4A9C no: de frente
+C 0x4AA0 si: en diagonal, al lado de mas campo
+C 0x4AA3 abajo y a la derecha
+C 0x4AA7 abajo y a la izquierda
+C 0x4AAA pegado a la derecha
+C 0x4AAD tira
+C 0x4AAF centra: arriba e izquierda
+C 0x4AB1 el centro es siempre raso
+C 0x4AB7 fila mas columna igual a 74: la otra diagonal
+C 0x4AB9 no esta en la diagonal
+C 0x4ABB abajo y a la izquierda
+L 0x4ABD tira_segun_el_nivel    Aqui se nota el nivel: con que boton le pega
+C 0x4ABD el boton 1: tiro o pase alto
+C 0x4AC1 el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x4AC4 PROFESSIONAL: siempre
+C 0x4AC6 en ese nivel, sin sorteo
+C 0x4AC8 SEMI-PROFESSIONAL: la mitad de las veces
+C 0x4ACD AMATEUR: una de cada dieciseis
+C 0x4ACF el azar
+C 0x4AD2 el sorteo
+C 0x4AD4 se queda con el boton 1
+C 0x4AD6 las demas, el boton 2: raso y corto
+B 0x4ADC =====  La patada  =====
+L 0x4ADC le_da_el_1    El ultimo en tocarlo es el equipo 1
+C 0x4ADC las marcas del partido
+C 0x4ADF no: el ultimo en tocarlo: 1, el equipo 2
+L 0x4AE3 le_da_el_2    El ultimo en tocarlo es el equipo 2
+C 0x4AE3 las marcas del partido
+C 0x4AE6 si: el ultimo en tocarlo: 1, el equipo 2
+L 0x4AE8 patada    C direccion, B botones
+C 0x4AE9 hacia donde va el balon
+C 0x4AEC boton 2?
+C 0x4AEE sin botones, lo empuja una casilla
+C 0x4AF2 raso: cuatro pasos de dos casillas
+C 0x4AF4 boton 1?
+C 0x4AF8 pase alto
+C 0x4AFA a donde quiere ir la vista
+C 0x4AFD con la vista en el centro, siempre alto
+C 0x4B02 vista arriba?
+C 0x4B04 abajo, las tres direcciones que van hacia la porteria...
+C 0x4B06 izquierda y arriba izquierda: alto
+C 0x4B0A hacia arriba: alto
+C 0x4B0E arriba, las otras tres
+C 0x4B10 arriba izquierda: tiro
+C 0x4B14 de 3 a 7: alto
+C 0x4B16 ...son tiro: nueve pasos de dos casillas, a ras
+C 0x4B19 como va el balon
+C 0x4B1C se mueve en el cuadro siguiente
+C 0x4B1E cuadros para el paso del balon
+B 0x4B22 =====  Mover a los jugadores  =====
+L 0x4B22 con_el_balon_alto    Mientras el balon va por el aire
+C 0x4B22 fila y columna del balon
+C 0x4B27 el jugador al que toca
+C 0x4B2A el primero del equipo 1
+C 0x4B2D y el primero del 2
+C 0x4B31 segun la parte...
+C 0x4B35 el jugador al que toca
+C 0x4B3A ...el 2 y el 10
+C 0x4B42 los demas, como siempre
+C 0x4B45 o el 4 y el 8
+C 0x4B4F estos solo corren hasta la fila del balon: no obedecen al mando
+L 0x4B55 mueve_portero    Los porteros
+C 0x4B55 las marcas del partido
+C 0x4B58 juega alguien?
+C 0x4B5A no chocan con nadie
+C 0x4B5C en la muestra, solos
+C 0x4B5E marcas de movimiento
+C 0x4B61 colocandose para sacar?
+C 0x4B63 no: el portero va solo
+C 0x4B65 si: hacia el balon
+L 0x4B6A portero_del_programa    Segun el nivel, mas o menos despistado
+C 0x4B6A el nivel: 1 PROFESSIONAL, 3 AMATEUR
+C 0x4B6E el azar
+C 0x4B71 PROFESSIONAL: se equivoca 32 de cada 256 veces
+C 0x4B76 SEMI-PROFESSIONAL: 64
+C 0x4B7B AMATEUR: 240
+C 0x4B7D equivocarse es ir a un lado: hasta 0x7F a la derecha, y en los dos niveles altos no se pasa de 0x3F
+C 0x4B7E acierta
+C 0x4B80 el bit alto del azar decide el lado
+C 0x4B83 si no, hacia la columna del balon
+C 0x4B86 a que lado queda
+C 0x4B87 derecha
+C 0x4B8B izquierda
+C 0x4B91 marcas de movimiento
+C 0x4B94 viene de un jugador de campo?
+C 0x4B96 no: no es un portero
+C 0x4B99 si: con las lineas del campo como limite
+C 0x4B9E no se sale de las columnas 11 a 19
+C 0x4BA0 tope izquierdo
+C 0x4BA1 tope derecho
+C 0x4BA8 atacando hacia arriba: ponerse una fila por debajo del balon
+C 0x4BA9 cerca de la porteria
+C 0x4BAD dos filas por debajo del balon
+C 0x4BB2 esta por delante
+L 0x4BBC persigue_el_7    El primero del equipo 2 cuando lo lleva el programa
+C 0x4BBC corre en diagonal sin cuadrarse
+C 0x4BBE lo ha tocado su equipo?
+C 0x4BC0 fila y columna del balon
+C 0x4BC3 no: derecho al balon
+C 0x4BC5 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4BC9 ataca hacia arriba
+C 0x4BCC cerca de la porteria
+C 0x4BD0 si: a ponerse detras para empujarlo
+C 0x4BD3 esta por delante
+C 0x4BD5 dos filas por encima del balon
+C 0x4BDE y un poco al lado, para tirar cruzado
+C 0x4BE1 a la izquierda del centro, una columna a la izquierda
+C 0x4BE8 esta por delante: lo rodea por un lado
+C 0x4BEB a la izquierda del balon se queda por la izquierda
+C 0x4BED dos columnas
+L 0x4BF4 mando_de_los_porteros    Quien lleva cada portero depende de la parte
+C 0x4BF4 el jugador al que toca
+C 0x4BF7 el portero de abajo
+C 0x4BFB la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4BFE en la segunda parte lo lleva el otro
+C 0x4C01 los mandos del 1
+C 0x4C06 arriba no lo mueve
+C 0x4C08 quieto o arriba
+C 0x4C0A hacia la derecha
+C 0x4C0C direcciones 2 a 4
+C 0x4C12 abajo tampoco lo mueve
+C 0x4C14 izquierda: 6 a 8
+C 0x4C1A la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4C1D el de arriba, en la segunda parte, lo lleva el 1
+C 0x4C1E primera parte: el 2
+C 0x4C20 las marcas del partido
+C 0x4C23 hay jugador 2?
+C 0x4C25 no: el programa
+C 0x4C2D la ficha 7: el jugador 2 o el programa
+C 0x4C30 dos jugadores?
+C 0x4C39 la ficha 1
+C 0x4C3C en la muestra, tambien sola
+L 0x4C49 mueve_al_siguiente    Un jugador por llamada, del 12 al 1
+C 0x4C49 el jugador al que toca
+C 0x4C4F tras el 1, el 12
+L 0x4C51 mueve_jugador    Mueve al jugador A
+C 0x4C51 el jugador al que toca
+C 0x4C54 su ficha
+C 0x4C5A el jugador al que toca
+C 0x4C5D 6, el portero de abajo
+C 0x4C62 12, el de arriba
+C 0x4C67 como va el balon
+C 0x4C6A balon por el aire?
+C 0x4C70 de 3 a 0x0B
+C 0x4C73 el jugador al que toca
+C 0x4C76 la 1, la del mando
+C 0x4C7B las 2 a 5
+C 0x4C7D la 7, la del otro
+C 0x4C81 las 8 a 11 se colocan respecto a la 7
+C 0x4C85 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4C88 y al cambiar de campo cambian los puestos
+C 0x4C8E la fila en que esta
+C 0x4C8F puestos vistos desde el otro campo
+C 0x4C9A demasiado atras: hacia abajo
+C 0x4C9E hacia arriba
+C 0x4CA0 el azar
+C 0x4CA3 una de cada ocho veces, hacia la columna del balon
+C 0x4CA6 cambia de idea
+C 0x4CAC las 2 a 5, respecto a la 1
+C 0x4CB0 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4CB8 el puesto 1 no tiene zona
+C 0x4CBD el 2, medio: filas 23 a 40
+C 0x4CC0 mas arriba no
+C 0x4CC2 demasiado arriba
+C 0x4CC4 mas abajo tampoco
+C 0x4CC6 demasiado abajo
+C 0x4CCA el 3, atras
+C 0x4CCD de la fila 45 para abajo
+C 0x4CCF demasiado arriba
+C 0x4CD3 el 4, delante: por encima de la fila 18
+C 0x4CD5 demasiado abajo
+L 0x4CD7 acompana    Cinco de cada ocho veces, a nueve casillas en diagonal del primero; si no, hacia la columna del balon
+C 0x4CD7 el azar
+C 0x4CDA gira el numero para que no se repita
+C 0x4CDB el azar
+C 0x4CE0 a su puesto
+C 0x4CE2 marcas de movimiento
+C 0x4CE5 aviso de que no es un portero
+C 0x4CE7 no se equivoca: hacia la columna del balon
+C 0x4CEC el puesto por dos es la diagonal
+C 0x4CED puesto 1, arriba a la derecha; 2, abajo a la derecha; 3, abajo a la izquierda; 4, arriba a la izquierda
+C 0x4CEF nueve casillas
+C 0x4CF6 hacia alli
+L 0x4CF9 que_no_se_salga    Da media casilla, y se vuelve si llega a la linea
+C 0x4CFD medias casillas
+C 0x4CFE fila 3
+C 0x4D00 hacia abajo
+C 0x4D05 el fondo
+C 0x4D07 hacia arriba
+C 0x4D0D la banda
+C 0x4D0F hacia la derecha
+C 0x4D14 columna 28
+C 0x4D16 hacia la izquierda
+L 0x4D1C apunta_el_paso    Comprueba y guarda la posicion nueva
+C 0x4D1E fuera de la tabla, nada
+L 0x4D2A da_el_paso    Guarda HL si no hay nadie en medio
+C 0x4D2A quieto?
+C 0x4D2E las marcas del partido
+C 0x4D31 persiguiendo el balon no se cuadra
+C 0x4D33 no: persiguiendo el balon
+C 0x4D36 libre
+C 0x4D38 en diagonal, fila y columna van a medio paso una de otra
+C 0x4D3A arriba derecha
+C 0x4D3F abajo izquierda
+C 0x4D44 abajo derecha
+C 0x4D49 arriba izquierda
+C 0x4D4C la media posicion
+C 0x4D51 las mitades sobrantes, para el dibujo
+C 0x4D53 de medias a enteras
+C 0x4D55 el bit de la fila
+C 0x4D5C y el de la columna
+C 0x4D61 las marcas del partido
+C 0x4D64 el jugador al que toca
+C 0x4D67 los que van a por el balon no chocan con nadie
+C 0x4D6F una ficha antes de la primera
+C 0x4D75 hay alguien encima ya?
+C 0x4D79 las marcas del partido
+C 0x4D7C si lo hay, deja que salga
+C 0x4D7E si: sin mirar choques
+C 0x4D83 sin mirar choques?
+C 0x4D85 no: sin mirar choques
+C 0x4D87 no se mira
+C 0x4D8C ocupado: no se mueve
+C 0x4D8E colocandose para un saque?
+C 0x4D91 no acercarse al balon?
+C 0x4D93 no: no acercarse al balon
+C 0x4D97 no se acerca a menos de cinco casillas del balon
+C 0x4DA3 lejos en filas
+C 0x4DAD demasiado cerca: quieto
+C 0x4DAF la ficha
+C 0x4DB2 una ficha antes de la primera
+C 0x4DBC la fila
+C 0x4DBE la columna
+L 0x4DC1 pon_dibujo    Cuatro dibujos por direccion: los dos pasos y la media casilla
+C 0x4DC1 de 0 a 7
+C 0x4DC3 quieto: el mismo dibujo
+C 0x4DC6 por cuatro
+C 0x4DC8 mas la media casilla
+C 0x4DCB las marcas del partido
+C 0x4DCE en los saques, sin ruido
+C 0x4DD0 no: el siguiente paso, sin ruido
+C 0x4DD4 los pasos
+C 0x4DDA el jugador al que toca
+C 0x4DDD el portero de abajo
+C 0x4DE1 el de arriba
+C 0x4DE5 equipo 1: 0 a 31
+C 0x4DE9 equipo 2: 32 a 63
+C 0x4DED 64 a 67
+C 0x4DEF solo cambia con la media casilla
+C 0x4DF2 68 a 71
+C 0x4E00 una impar y la otra par
+C 0x4E09 a la misma altura las dos
+B 0x4E18 =====  Fuera de banda  =====
+L 0x4E18 fuera_de_banda    Saca el equipo contrario al ultimo que lo toco
+C 0x4E19 quien saca
+C 0x4E1C desde una fila por debajo
+C 0x4E1F ya ha llegado
+C 0x4E22 un paso mas
+C 0x4E28 los demas se apartan
+C 0x4E31 dos cuadros por paso
+C 0x4E38 el jugador al que toca
+C 0x4E3B el jugador que saca
+C 0x4E3E cien vueltas para sacar
+C 0x4E43 solo vale el boton 2
+C 0x4E47 cien veces
+C 0x4E4B si no se decide, recto hacia dentro
+C 0x4E4F recto a la izquierda
+C 0x4E53 por la derecha tiene que ir hacia la izquierda
+C 0x4E58 por la izquierda, hacia la derecha
+C 0x4E5E no vale
+C 0x4E60 sale raso
+C 0x4E63 el golpe raso
+C 0x4E68 y la direccion
+C 0x4E6A el jugador que saca
+C 0x4E6D el jugador al que toca
+C 0x4E71 el que saca, mirando hacia alli
+C 0x4E77 cuadros para el paso del balon
+C 0x4E7A las marcas del partido
+C 0x4E7D cambia de equipo
+C 0x4E7F si: el ultimo en tocarlo: 1, el equipo 2
+C 0x4E83 no: el ultimo en tocarlo: 1, el equipo 2
+C 0x4E85 el sonido del saque
+C 0x4E8A la primera casilla, ya
+C 0x4E8F no vale
+B 0x4E93 =====  Fuera por el fondo: corner o saque de puerta  =====
+L 0x4E93 fuera_por_el_fondo    Acarreo si es por arriba
+C 0x4E94 un segundo
+C 0x4EA0 por que lado ha salido?
+C 0x4EA3 columna 3, y se llega desde la izquierda
+C 0x4EA5 dos columnas a la izquierda
+C 0x4EA9 columna 27, y desde la derecha
+C 0x4EAB dos columnas a la derecha
+C 0x4EAE lo toco el ultimo el equipo 1
+C 0x4EB1 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4EB4 los campos, segun la parte
+C 0x4EB8 corner para el 1 en la porteria de abajo
+C 0x4EBF corner para el 1 en la de arriba
+C 0x4EC2 saque de puerta abajo: fila 57
+C 0x4EC4 el portero de abajo
+C 0x4EC9 fila y columna del balon
+C 0x4ECC veinte pasos
+C 0x4ED0 marcas de movimiento
+C 0x4ED3 va solo hasta el balon
+C 0x4EDE fila y columna del balon
+C 0x4EE4 el sprite del balon
+C 0x4EE7 el sprite de las manchas
+C 0x4EEA 2 cuadros, 0,1 segundos
+C 0x4EF1 veinte veces
+L 0x4EF3 lo_tiene_el_portero    Espera la patada del portero
+C 0x4EF3 el jugador que saca
+C 0x4EF6 cien vueltas para sacar
+C 0x4EF8 el tiempo para sacar
+C 0x4EFB el jugador que saca
+C 0x4EFE el jugador al que toca
+C 0x4F01 los demas se apartan
+C 0x4F04 dieciseis cuadros sin que lo toque nadie
+C 0x4F06 cuadros sin poder tocarlo
+C 0x4F09 el tiempo para sacar
+C 0x4F0C se acabo el tiempo
+C 0x4F1D el de abajo?
+C 0x4F1F la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4F22 en la segunda parte el portero de arriba es del 1
+C 0x4F25 las marcas del partido
+C 0x4F28 dos jugadores?
+C 0x4F2A si lo hay, que elija
+C 0x4F2C el programa no espera
+C 0x4F2E el tiempo para sacar
+C 0x4F33 los mandos del 2
+C 0x4F37 sin boton no saca
+C 0x4F3D ni sin direccion
+C 0x4F41 los graficos del portero sin balon
+C 0x4F48 lo toco el ultimo el equipo 1
+C 0x4F4F corner para el 2 arriba
+C 0x4F55 y abajo, en la primera parte
+C 0x4F57 saque de puerta arriba: fila 7
+C 0x4F59 el portero de arriba
+C 0x4F5E corner abajo: fila 60
+C 0x4F62 corner arriba: fila 4
+C 0x4F64 el que saca, un paso mas cerca
+C 0x4F6C por defecto, con el boton 1
+C 0x4F6E abajo
+C 0x4F70 el de arriba, recto hacia abajo
+C 0x4F74 el de abajo, recto hacia arriba
+C 0x4F78 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x4F7E las marcas del partido
+C 0x4F81 juega alguien?
+C 0x4F85 los mandos del 1
+L 0x4F9B corner    Cualquier boton vale, si va hacia dentro
+C 0x4FA0 por la izquierda, direcciones 2 a 4
+C 0x4FA2 no vale
+C 0x4FA6 no vale
+C 0x4FA8 el jugador que saca
+C 0x4FAB el jugador al que toca
+C 0x4FAE deshace el dec
+C 0x4FB9 a quien le tocaba sacar
+C 0x4FBC el ultimo en tocarlo: 1, el equipo 2?
+C 0x4FC4 por la derecha, 6 a 8
+C 0x4FCD de que lado es
+C 0x4FD0 cien vueltas
+C 0x4FD5 con algun boton?
+C 0x4FD6 si
+C 0x4FDD si no saca: raso y recto
+C 0x4FDF recto a la derecha
+C 0x4FE3 recto a la izquierda
+D 0x4FE7 0x4FE8 byte_suelto_4FE7  Un byte suelto; no lo lee nadie
+B 0x4FE8 =====  Pantalla, esperas y pausa  =====
+L 0x4FE8 pon_registro    El registro C del VDP con el valor B
+C 0x4FEB el puerto del VDP, segun la BIOS
+C 0x4FEE el de los registros
+C 0x4FF1 primero el valor
+C 0x4FF4 y luego el numero, con el bit 7
+C 0x4FF6 al VDP
+L 0x4FFC copia_bloque    C filas de B caracteres, de DE a HL, en la copia de la pantalla
+C 0x4FFE una fila
+C 0x5005 la de abajo
+C 0x500A otra fila
+L 0x500E prepara_pantalla    SCREEN 2 y la VRAM a cero
+C 0x500E del 7 al 0
+C 0x501A los ocho
+C 0x5020 16 KB
+D 0x5027 0x502F registros_vdp  Registros del VDP, del 7 al 0: SCREEN 2, sprites de 16 x 16 y fondo verde oscuro
+L 0x502F en_pausa    Cuenta atras; a la primera se para, a la segunda sigue
+C 0x502F un rato
+C 0x5035 una menos
+C 0x503A las marcas del partido
+C 0x503D estaba parado?
+C 0x503F ahora si
+C 0x5041 a esperar a que la vuelvan a pulsar
+C 0x5043 ya no: sigue el cuadro
+L 0x5047 espera_un_cuadro    Un cuadro del juego
+L 0x5049 espera_cuadros    B cuadros del juego: tres interrupciones cada uno, y sube la pantalla
+C 0x504A STOP pedida?
+C 0x504E si: a esperar
+C 0x5050 las marcas del partido
+C 0x5053 en pausa?
+C 0x5056 fila 7 del teclado
+C 0x505B STOP
+C 0x505D cuenta la lectura
+C 0x5061 mientras este en pausa, no sale de aqui, y con STOP apretada vuelve a contar: para y sigue sola
+C 0x5063 el azar: cuenta mientras espera
+C 0x5066 miles de vueltas por segundo
+C 0x5067 el azar
+C 0x506A interrupciones que han pasado
+C 0x506E tres interrupciones
+C 0x5070 todavia no han pasado
+C 0x5073 y a contar otra vez
+C 0x5074 22 filas de la copia, desde la fila 2
+C 0x5077 desde la fila 2
+C 0x5080 cinco sprites y el fin de la lista
+C 0x5083 la tabla de atributos
+C 0x5086 cinco sprites de cuatro bytes, y uno
+C 0x508D otro cuadro
+L 0x5090 sube_graficos    Los 256 caracteres del partido, en los tres tercios
+C 0x5093 dos vueltas: dibujos y colores
+C 0x5099 la segunda?
+C 0x509A los dibujos
+C 0x509F los colores
+C 0x50A2 256 caracteres
+C 0x50A9 el tercio siguiente
+C 0x50AE los tres tercios
+C 0x50B0 los colores van en 0x2000
+C 0x50B4 falta la vuelta de los colores
+L 0x50B7 llena    BC bytes de A desde HL
+L 0x50C1 lee_palancas    C, los seis bits del mando 1 y dos del 2; B, los otros cuatro del 2. A uno, apretado
+C 0x50C1 el puerto 1
+C 0x50C8 el registro 14 trae la palanca
+C 0x50CD al reves: uno es apretado
+C 0x50CF el puerto 2
+C 0x50DB su arriba, al bit 6 de C
+C 0x50E0 arriba, apretado
+C 0x50E5 suelto
+C 0x50E7 su abajo, al bit 7
+C 0x50EB abajo, apretado
+C 0x50F0 suelto
+C 0x50F2 izquierda, derecha y los dos botones
+B 0x50F7 =====  Cuentas de posicion  =====
+L 0x50F7 salta_filas    Avanza DE C filas de 28 caracteres
+C 0x50F8 el ancho del campo
+L 0x5107 fila_de_campo    HL, columna 2 de la fila A de la vista
+C 0x5107 una antes de la primera
+C 0x510A una fila
+L 0x5112 fila_de_vista    HL y DE, columna 0 de la fila A
+C 0x5115 una fila
+C 0x5118 A veces
+L 0x511F paso    Mueve (L, H) una unidad en la direccion A: 1 arriba, 3 derecha, 5 abajo, 7 izquierda, y las diagonales en medio
+C 0x511F 0, quieto
+C 0x5121 1 y 2 suben
+C 0x5123 una fila menos
+C 0x5126 y 8
+C 0x5128 una fila menos
+C 0x512F 4, 5 y 6 bajan
+C 0x5131 una fila mas
+C 0x5134 6, 7 y 8 van a la izquierda
+C 0x5136 una columna menos
+C 0x513C 2, 3 y 4 a la derecha
+C 0x513E una columna mas
+L 0x5143 baja    Una fila mas
+L 0x5145 sube    Una fila menos
+L 0x5147 derecha    Una columna mas
+L 0x5149 izquierda    Una columna menos
+L 0x514B a_puntos    De casillas del campo a puntos de la pantalla
+C 0x514B la fila de arriba de la vista
+C 0x514E respecto a la vista
+C 0x5151 por encima
+C 0x5153 fuera: justo por debajo de lo que se ve
+C 0x5155 se ve
+C 0x5157 fila 22, fuera
+C 0x5159 el marcador son dos filas
+C 0x515B por ocho
+C 0x5160 por ocho
+L 0x5165 contacto    D, que caracteres del balon pisa el equipo 1; E, los del 2: un bit por cada uno de los cuatro
+C 0x5168 cuadros sin poder tocarlo
+C 0x516B recien sacado no se mira
+C 0x516F todavia no
+C 0x5170 se queda a cero
+C 0x5171 como va el balon
+C 0x5174 por alto no lo toca nadie
+C 0x5176 a ras
+C 0x517A por el aire
+C 0x517B salvo en el bote
+C 0x517E el sprite del balon
+C 0x5182 a caracteres
+C 0x5184 fuera de la vista
+C 0x5186 escondido
+C 0x5187 fila por 32
+C 0x518B el bit alto de la fila por 32
+C 0x5192 columna
+C 0x519C mas la columna
+C 0x519D la copia de la pantalla, contando el marcador
+C 0x51A4 los cuatro caracteres
+C 0x51AC los dos de debajo
+C 0x51AF la fila de abajo
+L 0x51B9 lado_del_toque    La casilla del balon que hay que pisar para mandarlo hacia A
+L 0x51BA lado_de    Lo mismo que lado_del_toque, sin guardar la direccion en C
+C 0x51BE en su sitio
+L 0x51C6 de_que_equipo    Mete un bit en D si el caracter es del equipo 1 y en E si es del 2
+C 0x51C7 letras, ninguno
+C 0x51CB hasta 0x7C, el equipo 1
+C 0x51CF equipo 2: cero en D...
+C 0x51D1 hasta 0xD0, el equipo 2
+C 0x51D3 ...y uno en E si no pasa de 0xD0
+C 0x51DB equipo 1: uno en D y cero en E
+L 0x51DF ficha    DE, fila y columna de la ficha A
+C 0x51E0 tres bytes por ficha
+L 0x51E9 medio_paso    HL, las medias posiciones del jugador tras moverse en la direccion A
+C 0x51EA el jugador que toca
+C 0x51ED las medias posiciones, un par antes
+C 0x51F0 sus medias posiciones
+C 0x51F4 una mas en esa direccion
+L 0x51F9 cuantas_filas    Tres, o menos si toca el borde de abajo
+C 0x5200 tres filas
+C 0x5204 las que quepan
+L 0x520B suma_columna    DE, el sitio en la copia
+C 0x5210 una columna cada vez
+L 0x5213 cortado_por_arriba    Cuantos caracteres del dibujo se saltan
+C 0x5218 dos por fila
+C 0x5219 la copia de la pantalla
+L 0x521D media_ficha    DE, las medias posiciones del jugador A
+C 0x521E dos bytes por ficha
+L 0x5226 rotulo    Once letras en la fila 11
+C 0x5226 fila 11, columna 11
+C 0x5229 once letras
+L 0x522F quien_saca    DE, donde esta el que saca; HL, el balon
+C 0x522F el balon, quieto
+C 0x5230 como va el balon
+C 0x5233 las marcas del partido
+C 0x5236 el ultimo en tocarlo
+C 0x5238 lo toco el 1: saca el primero del 2
+C 0x523C por si es el 7
+C 0x5240 lo toco el 2: saca el 1
+C 0x5244 o el 1
+C 0x5246 el jugador al que toca
+C 0x5249 fila y columna del balon
+L 0x524D espera_el_saque    Un cuadro esperando: H y D con los botones y la direccion del que saca
+C 0x524E las marcas del partido
+C 0x5251 a quien le toca?
+C 0x5253 al otro equipo
+C 0x5255 al 1
+C 0x5258 su dibujo
+C 0x525E las marcas del partido
+C 0x5261 si: el siguiente paso, sin ruido
+C 0x5265 el jugador que saca
+C 0x5268 el jugador al que toca
+C 0x526C gira al que saca hacia donde apunta
+C 0x526F los demas se mueven
+C 0x5272 el jugador que saca
+C 0x5275 el jugador al que toca
+C 0x5278 si alguien estorba, se quita
+C 0x5288 las marcas del partido
+C 0x528B hay jugador 2?
+C 0x528F no: una sola vuelta
+C 0x5290 con el programa, a la primera vuelta sale por defecto
+C 0x5293 y mirando hacia arriba
+C 0x529C su dibujo
+L 0x52A1 columna_del_saque    Columna 10 o 20
+C 0x52A3 siete a la derecha
+C 0x52A9 o siete a la izquierda
+L 0x52AE va_al_corner    Un paso del que saca hacia el corner
+C 0x52AE fila y columna del balon
+C 0x52B2 dos columnas mas cerca
+C 0x52B7 ha llegado
+C 0x52C9 2 cuadros, 0,1 segundos
+C 0x52CF ya esta
+C 0x52D2 el jugador que saca
+L 0x52D8 hacia    Medio paso hacia HL desde DE
+C 0x52DA de lado?
+C 0x52DE a la derecha
+C 0x52E0 izquierda
+L 0x52E2 hacia_la_fila    Lo mismo, solo arriba o abajo
+C 0x52E6 abajo
+C 0x52E8 arriba
+C 0x52EB los cuatro bits, a direccion
+C 0x52F2 derecha
+C 0x52F6 abajo
+L 0x52FA empate    Cero si van empatados
+C 0x52FA los goles del 1
+C 0x5300 iguales?
+L 0x5302 coloca    Todas las fichas a su sitio de salida
+C 0x5305 la primera ficha del equipo 1
+C 0x5308 las fichas, las medias posiciones y el balon
+L 0x530E pinta_sin_balon    Pinta y esconde el balon
+C 0x5311 el balon, en la fila 96
+C 0x5313 el sprite del balon
+C 0x5316 el sprite de las manchas
+L 0x531A cambia_de_campo    Los cinco de cada equipo, al otro lado; los porteros se quedan
+C 0x531D la primera ficha del equipo 2
+C 0x5320 cinco fichas
+C 0x5325 y las otras cinco, mas adelante en la tabla
+C 0x5328 la primera ficha del equipo 1
+C 0x532B cinco fichas
+L 0x5331 cambia_camisetas    Los dibujos que tocan tras el cambio
+C 0x5331 su dibujo
+C 0x5334 32 menos
+C 0x5339 su dibujo
+C 0x533C 32 mas
+C 0x5341 y las medias posiciones
+C 0x5344 las del equipo 2
+C 0x5347 cinco pares
+C 0x534F las medias posiciones
+C 0x5352 cinco pares
+L 0x5358 suma_a_los_dibujos    C a cinco fichas
+C 0x535B el dibujo del otro equipo
+C 0x535D la ficha siguiente
+L 0x5363 tras_el_gol    Tres segundos; sin acarreo si es la prorroga
+C 0x5363 60 cuadros, 3,0 segundos
+C 0x5368 la parte: 0 primera, 1 segunda, 2 prorroga
+C 0x536B con 2 es la prorroga
+L 0x536E recoloca    Vuelve a pintar el balon parado
+C 0x5371 las marcas del partido
+C 0x5374 con el dibujo fijo
+L 0x537A portero_con_balon    Cambia los doce caracteres de los porteros por los que llevan el balon
+C 0x537A 12 caracteres de 8 bytes
+C 0x5382 el de abajo, solo en el tercio de abajo
+C 0x5385 el caracter 0x71 del tercio de abajo
+C 0x538B el de arriba, en el primero
+C 0x538E el 0xC5 del primero
+C 0x5395 y en el segundo
+C 0x5398 el 0xC5 del segundo
+C 0x539F los colores del de abajo
+C 0x53A2 los colores del 0x71
+C 0x53A9 y los del de arriba
+C 0x53AC los del 0xC5
+C 0x53B6 en el segundo tercio
+L 0x53BE dos_cifras    A en decimal, en la columna HL y la anterior
+C 0x53BF las unidades
+C 0x53C5 las decenas
+C 0x53C7 a la derecha
+C 0x53CB la cifra de delante
+L 0x53D0 pide_sonido    Lo deja en 0xE000 si no hay algo mas importante esperando
+C 0x53D1 los pasos solo suenan si no hay nada pendiente
+C 0x53D3 el sonido pedido
+C 0x53D6 no son los pasos
+C 0x53DE pendiente de atender: los pasos, fuera
+C 0x53E0 81, 82, 86, 87 y 89 no los quita nadie
+C 0x53E2 no se pisa
+C 0x53E6 no se pisa
+C 0x53EA no se pisa
+C 0x53EE no se pisa
+C 0x53F2 no se pisa
+C 0x53F5 lo recoge la interrupcion
+L 0x53FB cabe    Cero si solo hay un jugador, el mismo, a menos de tres casillas
+C 0x53FC los doce
+C 0x5401 la primera ficha del equipo 1
+C 0x5404 distancia en filas
+C 0x540D lejos
+C 0x540F y en columnas
+C 0x5417 lejos
+C 0x5419 uno mas
+C 0x541F uno es el mismo
+L 0x5421 gira_al_que_saca    Lo pinta mirando hacia alli
+C 0x5423 las marcas del partido
+C 0x5426 el ultimo en tocarlo: 1, el equipo 2?
+C 0x5428 su dibujo
+C 0x542D su dibujo
+L 0x543A valores_de_salida    98 bytes de 0x5678: fichas, balon, sprites, reloj y goles
+C 0x543D la primera ficha del equipo 1
+C 0x5440 hasta 0xE394; el nivel se queda como estaba
+L 0x5446 aparta    Aleja a todos menos al que saca
+C 0x5446 el jugador al que toca
+C 0x544A las medias posiciones, un par antes
+C 0x544D los doce
+C 0x5450 fila y columna del balon
+C 0x5455 a la derecha
+C 0x5459 a menos de seis casillas
+C 0x545C lejos de lado
+C 0x5466 cerca: fuera de ahi
+C 0x5468 la pareja anterior
+C 0x5471 el que saca no
+C 0x5472 ese se queda
+C 0x5476 el jugador al que toca
+C 0x5479 una ficha antes de la primera
+C 0x547F cada uno a su columna
+C 0x5480 el doble de su numero mas cuatro
+C 0x5483 en la fila del medio
+C 0x5489 las marcas del partido
+C 0x548C si: sin mirar choques
+L 0x5496 mueve_a_los_demas    Los once que no sacan, y un cuadro
+C 0x5496 el jugador al que toca
+C 0x549C todos menos el que saca
+C 0x549F el que saca
+C 0x54A1 marcas de movimiento
+C 0x54A4 sin acercarse
+C 0x54AC hasta el 1
+C 0x54AF el jugador al que toca
+L 0x54B6 dentro    Mete el balon cuatro puntos mas en la porteria
+C 0x54B6 fila y columna del balon
+C 0x54BC cuatro puntos
+C 0x54BE hacia donde va el balon
+C 0x54C6 el sprite del balon
+C 0x54C9 el sprite de las manchas
+B 0x54CD =====  Textos: 0 a 9 cifras, 0x0A en adelante letras sin Q  =====
+D 0x54CD 0x54D8 txt_nivel  "SKILL LEVEL"
+D 0x54D8 0x54DF txt_amateur  "AMATEUR"
+D 0x54DF 0x54F0 txt_semi  "SEMI-PROFESSIONAL"
+D 0x54F0 0x54FC txt_profesional  "PROFESSIONAL"
+D 0x54FC 0x5507 txt_final  "GAME OVER"
+D 0x5507 0x551F txt_prorroga  "SUDDEN DEATH" y "OVERTIME", dos filas de 12
+F 0x5507 12
+D 0x551F 0x552A txt_primera  "FIRST HALF"
+D 0x552A 0x5535 txt_cambio  "CHANGE END"
+D 0x5535 0x5540 txt_segunda  "SECOND HALF"
+D 0x5540 0x5559 txt_original  "ORIGINAL GAME:(C) SEGA 1984"
+D 0x5559 0x55A1 txt_uno  La tecla 1, tres filas de 24
+F 0x5559 24
+D 0x55A1 0x55BE txt_version  "REPROGRAMMED GAME:(C) SEGA 1985"
+D 0x55BE 0x5606 txt_dos  La tecla 2, tres filas de 24
+F 0x55BE 24
+D 0x5606 0x5616 txt_firma_sin_uso  (C) SEGA 1984 1985, otra linea de firma que no pide nadie
+D 0x5616 0x566B rotulo_titulo  CHAMPION SOCCER en letras grandes, 17 x 5 caracteres
+F 0x5616 17
+D 0x566B 0x5671 saque_dos_que_sacan  Los dos primeros del equipo que saca: fila, columna y dibujo
+F 0x566B 3
+D 0x5671 0x5677 saque_dos_que_esperan  Los dos primeros del otro
+F 0x5671 3
+D 0x5677 0x5678 byte_suelto_5677  Un byte entre las dos tablas; el ldir de seis no llega
+D 0x5678 0x569C salida_jugadores  Donde empieza cada jugador: doce fichas de fila, columna y dibujo
+F 0x5678 3
+D 0x569C 0x56B4 salida_medias  Lo mismo en medias casillas, sin el dibujo
+F 0x569C 2
+D 0x56B4 0x56BA salida_balon  El balon (como va, fila, columna y direccion) y la vista, a donde quiere ir y donde esta
+D 0x56BA 0x56CF salida_sprites  Los cinco sprites: dos flechas, balon, manchas y sombra; y el fin de la lista
+F 0x56BA 4
+D 0x56CF 0x56DA salida_resto  Segundos, minutos, goles de los dos, jugador al que toca, los cuadros del segundo, el paso del balon, el del saque, los del titulo y la parte
+D 0x56DA 0x56EA tabla_direcciones  De los cuatro bits de las flechas (arriba, abajo, izquierda, derecha) a la direccion
+D 0x56EA 0x581E campo_arriba  Las 11 filas de arriba del campo, de 28 caracteres
+F 0x56EA 28
+D 0x581E 0x582A alturas_balon  Tres alturas del pase: puntos que sube y dibujos de balon, manchas y sombra
+F 0x581E 4
+D 0x582A 0x5833 lados_del_toque  Que caracteres del balon hay que pisar para cada direccion
+D 0x5833 0x5873 marcador  Las dos filas del marcador: HOME, VS, VSTR y TIME, y las cifras
+F 0x5833 32
+D 0x5873 0x5880 relleno_5873  Relleno hasta la direccion redonda; no lo lee nadie
+D 0x5880 0x58E0 portero_abajo_balon  El portero de abajo con el balon: doce caracteres
+F 0x5880 8
+D 0x58E0 0x5940 portero_arriba_balon  El de arriba
+F 0x58E0 8
+D 0x5940 0x59A0 colores_portero_abajo  Los colores del de abajo
+F 0x5940 8
+D 0x59A0 0x5A00 colores_portero_arriba  Los del de arriba
+F 0x59A0 8
+B 0x5A00 =====  El sonido  =====
+L 0x5A00 sonido    Lo que llama la interrupcion
+L 0x5A03 calla    Lo que llama el arranque
+L 0x5A06 un_cuadro_de_sonido    Atiende el pedido y mueve las cuatro voces
+C 0x5A09 la primera voz
+C 0x5A0D cuatro voces de 22 bytes
+C 0x5A10 en marcha?
+C 0x5A14 si: su cuadro
+C 0x5A17 la siguiente
+L 0x5A20 atiende_pedido    Busca el numero en 0x5A45 y salta a su rutina
+C 0x5A20 el sonido pedido
+C 0x5A23 sin el bit 7, todo a callar
+C 0x5A28 no llega nunca: sin el bit 7 ya se ha ido
+C 0x5A2D 0xFF tampoco llega a sonar
+C 0x5A2F callado
+C 0x5A32 la lista, desde el final
+C 0x5A35 nueve
+C 0x5A38 compara hacia atras
+C 0x5A3A no esta: es el 0x80, nada nuevo
+C 0x5A3B la cuenta que queda da el sitio en la tabla de direcciones
+C 0x5A44 a la rutina de ese sonido
+D 0x5A45 0x5A4E numeros_de_sonido  Los nueve sonidos que se pueden pedir
+D 0x5A4E 0x5A60 rutinas_de_sonido  La rutina de cada uno
+F 0x5A4E w1
+L 0x5A60 sonido_82    El silbato
+C 0x5A60 corta lo que suene
+C 0x5A63 tono en las tres y ruido en la C
+C 0x5A68 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5A6B manda: los efectos se callan
+C 0x5A6D la ficha
+C 0x5A70 desde la primera voz
+C 0x5A73 el registro alternativo se guarda y no lo usa nadie
+L 0x5A78 sonido_81    El sonido del gol: silbato, dos barridos y ruido
+C 0x5A7B tono en las tres y ruido en la C
+C 0x5A80 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5A83 si: una musica
+C 0x5A88 la primera voz
+L 0x5A90 sonido_83    Los pasos
+C 0x5A90 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5A94 algo sonando: no se oyen
+C 0x5A96 no
+C 0x5AA3 la cuarta voz, la del ruido
+L 0x5AAB sonido_84    El golpe a ras
+C 0x5AAB quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5AAE una musica?
+C 0x5AB0 hay musica: no suena
+C 0x5AB3 un efecto
+C 0x5ABD la cuarta voz
+L 0x5AC5 sonido_85    El balon por alto
+C 0x5AC5 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5AC8 una musica?
+C 0x5ACA hay musica: no suena
+C 0x5AD7 la segunda y la tercera
+L 0x5ADF sonido_86    La musica de salida
+C 0x5AE2 solo tono
+C 0x5AE7 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5AEA si: una musica
+C 0x5AEF la primera voz
+L 0x5AF7 sonido_87    La musica del final
+C 0x5AFA solo tono
+C 0x5B02 la primera voz
+L 0x5B0A sonido_88    El portero lo para
+C 0x5B0A quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5B0D una musica?
+C 0x5B0F hay musica: no suena
+C 0x5B14 calla los pasos y el golpe
+C 0x5B1F la cuarta voz, la del ruido
+L 0x5B27 sonido_89    El saque de banda
+C 0x5B27 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5B2A una musica?
+C 0x5B2C hay musica: no suena
+C 0x5B39 la cuarta voz, la del ruido
+L 0x5B3E monta_voces    Copia las fichas de cada voz
+C 0x5B41 cuantas voces
+C 0x5B47 donde esta su ficha
+C 0x5B4A trece bytes
+C 0x5B4D copiada
+C 0x5B52 y nueve a cero
+C 0x5B5B otra voz
+C 0x5B5D atendido
+C 0x5B5F el sonido pedido
+L 0x5B63 mueve_voz    Un cuadro de una voz
+C 0x5B63 los cuadros que lleva la nota
+C 0x5B66 byte alto
+C 0x5B69 un cuadro mas
+C 0x5B6A los cuadros que lleva la nota
+C 0x5B6D byte alto
+C 0x5B70 lo que dura
+C 0x5B73 byte alto
+C 0x5B76 acaba la nota?
+C 0x5B79 la siguiente
+C 0x5B7C el periodo de la nota
+C 0x5B7F byte alto
+C 0x5B82 periodo cero es silencio
+C 0x5B84 suena
+C 0x5B86 el volumen que suena
+C 0x5B8D se desliza hacia otra nota?
+C 0x5B93 no: la nota tal cual
+C 0x5B96 byte alto
+C 0x5B9C el periodo al que se desliza
+C 0x5B9F byte alto
+C 0x5BA3 cuanto falta entre una y otra
+C 0x5BAA en positivo
+C 0x5BAD los cuadros que lleva la nota
+C 0x5BB0 por los cuadros que lleva
+C 0x5BB3 lo que dura
+C 0x5BB6 entre los que dura
+C 0x5BBE con su signo
+C 0x5BC1 hacia abajo
+C 0x5BC5 y con signo
+C 0x5BC8 el periodo de este cuadro
+C 0x5BC9 el periodo que suena
+C 0x5BCC byte alto
+C 0x5BCF que envolvente?
+C 0x5BD5 el volumen
+C 0x5BD8 ninguna: el volumen fijo
+C 0x5BDA el volumen que suena
+C 0x5BDF busca la lista de envolventes por el primer sonido
+C 0x5BE4 el puntero que hay en 0x5EBD
+C 0x5BEA y dos bytes mas alla, la tabla de envolventes
+C 0x5BF4 la que toca
+C 0x5BFA el volumen de este cuadro
+C 0x5BFD callada por otra?
+C 0x5C03 que registro del PSG es
+C 0x5C09 el periodo que suena
+C 0x5C18 el ruido solo tiene uno
+C 0x5C1A el ruido
+C 0x5C1C byte alto
+C 0x5C1F cuatro bits
+C 0x5C26 el volumen
+C 0x5C2C el volumen que suena
+C 0x5C2F el bit 4 dejaria el volumen a la envolvente del PSG
+D 0x5C36 0x5C42 registros_por_canal  Registros del PSG para los canales A, B, C y ruido: periodo bajo, periodo alto y volumen
+F 0x5C36 4
+C 0x5C42 el paso de la envolvente
+L 0x5C45 envolvente    Un valor de 4 bits por cuadro: 0 vuelve a empezar, 1 se queda y 2 calla
+C 0x5C46 el paso de la envolvente
+C 0x5C49 dos por byte
+C 0x5C4F el byte de este paso
+C 0x5C53 el segundo del byte no puede ser una orden
+C 0x5C55 el primero de los dos
+C 0x5C5A 0: desde el principio
+C 0x5C60 1: se queda en el anterior
+C 0x5C65 2: silencio
+C 0x5C69 el paso de la envolvente
+C 0x5C6C resta lo que le falte al volumen de la voz
+C 0x5C6E el volumen
+C 0x5C72 no baja de cero
+C 0x5C74 cero
+C 0x5C75 el volumen que suena
+L 0x5C79 lee_nota    La nota siguiente, y las ordenes que haya por delante
+C 0x5C79 por donde va leyendo
+C 0x5C7C byte alto
+C 0x5C82 de 0x80 en adelante es una orden
+C 0x5C85 periodos sueltos en vez de notas?
+C 0x5C8C cero es silencio
+C 0x5C8E el transporte
+C 0x5C91 la tabla de notas
+C 0x5C98 dos bytes por nota
+C 0x5C9A el periodo de la nota
+C 0x5C9F byte alto
+C 0x5CA2 con deslizamiento viene otra nota: a donde va
+C 0x5CAA el transporte
+C 0x5CB4 dos bytes por nota
+C 0x5CB6 el periodo al que se desliza
+C 0x5CBB byte alto
+C 0x5CC1 la duracion, por el compas
+C 0x5CC4 duracion por compas
+C 0x5CC8 lo que dura
+C 0x5CCB byte alto
+C 0x5CCF el paso de la envolvente
+C 0x5CD3 por donde va leyendo
+C 0x5CD6 byte alto
+C 0x5CD9 la nota, desde el principio
+C 0x5CDA los cuadros que lleva la nota
+C 0x5CDD byte alto
+C 0x5CE1 dos bytes de periodo
+C 0x5CE6 el periodo de la nota
+C 0x5CE9 deslizando
+C 0x5CEF y otros dos, a donde va
+C 0x5CF1 byte alto
+C 0x5CF6 el periodo al que se desliza
+C 0x5CFB la vuelta, a mano en la pila
+C 0x5CFF el numero de orden
+C 0x5D01 la tabla de ordenes
+C 0x5D07 dos bytes por orden
+L 0x5D0E sigue_leyendo    Aqui vuelven las ordenes
+D 0x5D12 0x5D28 ordenes  Las once ordenes de la partitura, 0x80 a 0x8A
+F 0x5D12 w1
+L 0x5D28 orden_compas    0x80 n: el compas
+C 0x5D29 el compas
+L 0x5D2D orden_volumen    0x81 n: el volumen
+C 0x5D2E el volumen
+D 0x5D32 0x5D42 volumenes_sin_uso  Los numeros del 15 al 0, casi en orden; no los lee nadie
+L 0x5D42 orden_ruido    0x83: ruido en el canal C
+L 0x5D49 orden_envolvente    0x84 n: la envolvente
+C 0x5D4A la envolvente
+L 0x5D4E orden_salta    0x85 dir: sigue en otro sitio
+L 0x5D54 orden_desliza    0x86: a partir de aqui, notas deslizadas
+C 0x5D54 pone: deslizando
+L 0x5D5A orden_no_desliza    0x87
+C 0x5D5A quita: deslizando
+L 0x5D60 orden_periodos    0x88: periodos sueltos
+C 0x5D60 pone: periodos sueltos
+L 0x5D66 orden_notas    0x89: notas de la tabla
+C 0x5D66 quita: periodos sueltos
+L 0x5D6C orden_fin    0x82: se acaba la voz
+C 0x5D70 las marcas de la voz
+C 0x5D73 deja sitio a los efectos
+C 0x5D76 no vuelve a quien llamo
+L 0x5D7C orden_fin_y_silbato    0x8A: se acaba y pide el silbato
+C 0x5D80 las marcas de la voz
+C 0x5D85 quien manda en el sonido: 0 pasos, 1 efecto, 2 musica
+C 0x5D8B el sonido 0x82
+C 0x5D8D el sonido pedido
+L 0x5D91 mezclador    C al registro 7 del PSG
+C 0x5D92 el registro 7
+L 0x5D9A registro_del_canal    C, el registro que toca al canal de la voz
+C 0x5D9A el canal
+C 0x5DA3 el registro del PSG
+L 0x5DA5 calla_voz    Volumen cero
+L 0x5DAE escribe_si_suena    Al PSG, si no esta tapada
+C 0x5DAE tapada
+C 0x5DB2 tapada: no escribe
+L 0x5DB3 escribe_psg    El registro A con E
+L 0x5DB8 borra_voces    Las cuatro fichas a cero
+C 0x5DB8 88 bytes
+C 0x5DBE las cuatro
+L 0x5DC5 calla_las_tres    Volumen cero en los tres canales
+C 0x5DC7 registros 8, 9 y 10
+C 0x5DC9 volumen 0
+C 0x5DD1 los tres
+L 0x5DD4 calla_las_tres_copia    La misma rutina otra vez, llamando a la BIOS; no la llama nadie
+C 0x5DD4 no se llega: lo de antes acaba en ret y no hay salto ni direccion que apunte aqui
+D 0x5DE3 0x5E75 notas  Los periodos de las notas: silencio y 72 semitonos
+F 0x5DE3 w6
+L 0x5E75 multiplica    HL = H por E
+C 0x5E78 ocho bits
+C 0x5E7D este bit cuenta
+L 0x5E81 divide    A = HL entre E
+C 0x5E81 ocho bits
+C 0x5E88 cabe?
+C 0x5E8B lo quita
+C 0x5E92 los bits han salido al reves
+L 0x5E94 tapa_voces    Pone el bit 2 de las voces que diga 0xE001; no la llama nadie
+C 0x5E99 la primera voz
+C 0x5E9C que voces estan tapadas
+C 0x5EA4 la voz siguiente
+L 0x5EA8 destapa_voces    Quita el bit 2 de las voces que diga 0xE001
+C 0x5EA8 que voces estan tapadas
+C 0x5EAB ocho, aunque solo hay cuatro
+C 0x5EAD la primera voz
+C 0x5EB0 una voz
+C 0x5EB8 la voz siguiente
+D 0x5EBC 0x5EBF cuantos_sonidos  Nueve, y el puntero al primero, por el que se llega a las envolventes
+D 0x5EBF 0x5F32 musica_82  El silbato: tres voces
+D 0x5F32 0x6027 musica_81  El gol: tres voces
+D 0x6027 0x604E musica_83  Los pasos
+D 0x604E 0x6078 musica_84  El golpe a ras
+D 0x6078 0x60E7 musica_85  El balon por alto: dos voces
+D 0x60E7 0x61A3 musica_86  La salida al campo: tres voces
+D 0x61A3 0x6223 musica_87  El final: tres voces
+D 0x6223 0x624C musica_88  El portero lo para
+D 0x624C 0x6279 musica_89  El saque de banda
+D 0x6279 0x628D tabla_envolventes  Donde empieza cada una de las diez
+F 0x6279 w1
+D 0x628D 0x62F9 envolventes  Las diez envolventes, dos valores por byte
+D 0x62F9 0x6300 resto_62F9  ld b,0 / call 0x0F61 / y un jp a medias: restos de otro programa
+D 0x6300 0x6370 campo_centro  La raya del medio y el circulo: 4 filas de 28
+F 0x6300 28
+D 0x6370 0x64C0 campo_abajo  Las 12 filas de abajo del campo
+F 0x6370 28
+D 0x64C0 0x6670 dibujos_jugadores  72 dibujos de 2 x 3 caracteres: 32 por equipo y 4 por portero
+F 0x64C0 6
+D 0x6670 0x66A0 resto_6670  48 bytes de codigo para el VDP en los puertos 0xBE y 0xBF, que son los del SG-1000 de Sega; en el MSX no los ejecuta nadie
+D 0x66A0 0x6EA0 caracteres  Los 256 caracteres del partido
+F 0x66A0 8
+D 0x6EA0 0x76A0 colores_caracteres  Sus colores
+F 0x6EA0 8
+D 0x76A0 0x78C0 sprites  17 sprites de 16 x 16: balon en cinco tamanos, sombras y flechas
+F 0x76A0 16
+D 0x78C0 0x7C60 caracteres_titulo  Los 116 caracteres del titulo
+F 0x78C0 8
+D 0x7C60 0x8000 colores_titulo  Sus colores
+F 0x7C60 8

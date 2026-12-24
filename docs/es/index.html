@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champion Soccer - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Champion Soccer">
+  <p class="claim">F&uacute;tbol visto desde arriba, seis contra seis. Aqu&iacute; est&aacute; <b>el campo entero</b>, <b>lo que decide el ordenador en cada punto</b> y un partido ganado en cada nivel. Y sus secretos: <b>un tiro que entra siempre en el nivel m&aacute;s dif&iacute;cil</b>, un portero que solo se equivoca hacia la derecha, y <b>los porteros, que no cambian de campo en el descanso</b>.</p>
+  <p class="ficha">Sega - <b>(c) 1984, 1985</b> - editado por <b>Pony Canyon</b> - <b>16 KB</b> - <b>MSX</b> - Volcado <b>821c611b...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro, y los partidos est&aacute;n jugados con las teclas.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="EL-RIVAL.html">El rival</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>485</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>51,3 %</b><span>del listado comentado</span></div><div class="cifra"><b>6.289</b><span>bytes de código</span></div><div class="cifra"><b>10.095</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: el campo, los tres golpes, los saques y la pr&oacute;rroga.</li><li><a href="EL-RIVAL.html">El rival</a>: qu&eacute; hace el ordenador en cada punto, y los tres niveles.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: los jugadores, el bal&oacute;n, el campo y las pantallas.</li><li><a href="EL-SONIDO.html">El sonido</a>: dos m&uacute;sicas y siete efectos, en MP3.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: todo lo que dice, traducido, y qui&eacute;n lo firma.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: el tiro que entra siempre, los porteros y la cinta brasile&ntilde;a.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, un juego que mira su propia pantalla y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Sega, y la imagen del cartucho no se distribuye.</p></footer>

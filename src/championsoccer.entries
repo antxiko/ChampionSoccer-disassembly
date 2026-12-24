@@ -1,0 +1,26 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4010   # INIT
+0x4046   # gancho H.KEYI (0xFD9A): el JP que monta INIT en 4022-402A
+0x5A60   # sonido 0x82: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5A78   # sonido 0x81: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5A90   # sonido 0x83: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5AAB   # sonido 0x84: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5AC5   # sonido 0x85: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5ADF   # sonido 0x86: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5AF7   # sonido 0x87: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5B0A   # sonido 0x88: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5B27   # sonido 0x89: tabla 0x5A4E, la que alimenta el jp (hl) de 0x5A44
+0x5D0E   # direccion de vuelta que 0x5CFB mete en la pila antes del jp (hl) de 0x5D0D
+0x5D28   # orden 0x80 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D2D   # orden 0x81 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D6C   # orden 0x82 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D42   # orden 0x83 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D49   # orden 0x84 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D4E   # orden 0x85 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D54   # orden 0x86 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D5A   # orden 0x87 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D60   # orden 0x88 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D66   # orden 0x89 de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5D7C   # orden 0x8A de la partitura: tabla 0x5D12, la del jp (hl) de 0x5D0D
+0x5DD4   # copia de 0x5DC5 que nadie llama: sus bytes son una rutina entera
+0x5E94   # rutina gemela de 0x5EA8 (set por res) que nadie llama
